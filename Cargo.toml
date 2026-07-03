@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = [
+    "candidate-pipeline",
+    "crates/reel_stats_macro",
+    "crates/reel_stats",
+    "crates/reel_params",
+]
+default-members = [
+    "crates/reel_stats_macro",
+    "crates/reel_stats",
+    "crates/reel_params",
+]
+
+# home-mixer is intentionally not a member yet; WS-5 ports the selected pieces
+# into a new video-mixer crate.
+
+[workspace.package]
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+futures = "0.3"
+tracing = "0.1"
+async-trait = "0.1"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
